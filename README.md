@@ -1,8 +1,4 @@
-[![Surf Cat — Ride the lagoon with Mango the Siamese cat. Click to play.](./assets/lagoon.gif)](https://houlemon0130.github.io/houlemon0130/)
-
-<p align="center">
-  <a href="https://houlemon0130.github.io/houlemon0130/"><b>Play Surf Cat</b></a> · Move to steer, click to jump. Catch five fish in a row for a shield.
-</p>
+![Mango the Siamese cat catches a wave at sunset and high-fives a flying fish.](./assets/sunset-surf.webp)
 
 ### Hi, I'm Jay.
 
