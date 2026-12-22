@@ -1,26 +1,27 @@
 'use strict';
 
 const canvas = document.querySelector('canvas');
-const ctx = canvas.getContext('2d', { alpha: false });
+const ctx = canvas.getContext('2d', {alpha: false});
 const art = {};
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let touch = matchMedia('(pointer: coarse)').matches;
-let game = new Surf(), mode = 'ready', target = 0, facing = 1, best = 0;
-let width, height, mid, horizon, sea, halfLane, size, ocean;
-let time = 0, last = 0, pickup = -1, lastX, drag;
 const held = new Set();
-const round = Math.round, sin = Math.sin;
-const navy = '#211c47', cream = '#fffad5', gold = '#ffcf3e';
-
-try { best = Number(localStorage.getItem('surf-cat-best')) || 0; } catch {}
+const {round, sin, cos, abs, PI} = Math;
+const ink = '#201e47', cream = '#fffbd7', gold = '#ffd547', mint = '#72ffd5';
+const trail = [], spray = [];
+let game = new Surf(), mode = 'surf', steer = 0, best = 0, facing = 1;
+let width, height, mid, time = 0, last = 0, drag, audio;
+let touch = matchMedia('(pointer: coarse)').matches;
+let notice = '', noticeUntil = 0;
+try { best = Number(localStorage.getItem('mango-lagoon-best')) || 0; } catch {}
 
 function rect(x, y, w, h, color) {
   ctx.fillStyle = color;
   ctx.fillRect(round(x), round(y), round(w), round(h));
 }
 
-function sprite(image, x, y, w, h) {
-  ctx.drawImage(image, round(x - w / 2), round(y - h / 2), round(w), round(h));
+function sprite(image, x, y, scale = 1) {
+  const w = round(image.width * scale), h = round(image.height * scale);
+  ctx.drawImage(image, round(x - w / 2), round(y - h / 2), w, h);
 }
 
 function text(str, x, y, s = 1) {
@@ -31,241 +32,268 @@ function text(str, x, y, s = 1) {
   }
 }
 
-function panel(x, y, w, h, color = navy) {
+function panel(x, y, w, h, color = ink) {
   rect(x - w / 2 + 3, y, w - 6, h, color);
   rect(x - w / 2 + 1, y + 1, w - 2, h - 2, color);
   rect(x - w / 2, y + 3, w, h - 6, color);
 }
 
+function badge(msg, x, y, s = 1, color = ink) {
+  panel(x, y, (msg.length * 6 + 9) * s, 14 * s, color);
+  text(msg, x, y + 3 * s, s);
+}
+
 function resize() {
-  const ratio = canvas.clientWidth / canvas.clientHeight;
-  width = canvas.width = Math.max(230, round(270 * ratio));
-  height = canvas.height = round(width / ratio);
-  ctx.imageSmoothingEnabled = false;
+  const aspect = canvas.clientWidth / canvas.clientHeight;
+  width = canvas.width = Math.max(255, Math.min(940, round(360 * aspect)));
+  height = canvas.height = round(width / aspect);
   mid = round(width / 2);
-  horizon = round(height * (ratio < 1 ? 0.34 : 0.4));
-  halfLane = width * 0.395;
-  size = Math.min(.9, width / 365);
-  ocean = ctx.createLinearGradient(0, horizon, 0, height);
-  for (const [stop, color] of [[0, '#ffa580'], [.05, '#c87595'], [.13, '#4465ad'],
-    [.29, '#008eb7'], [.54, '#10babb'], [.74, '#088dc5'], [1, '#233d97']]) {
-    ocean.addColorStop(stop, color);
-  }
+  ctx.imageSmoothingEnabled = false;
   render();
 }
 
-// A fixed constellation of ripples flows towards the viewer with the board.
-const ripples = Array.from({ length: 480 }, (_, i) => ({
-  x: sin(i * 386.91) * 0.6, phase: (i * 0.61803) % 1, length: 1 + i % 11
-}));
-
-function glint(x, y, r, color = cream) {
-  rect(x - r, y, r * 2 + 1, 1, color);
-  rect(x, y - r, 1, r * 2 + 1, color);
-  if (r >= 3) rect(x - 1, y - 1, 3, 3, color);
+function sparkle(x, y, size) {
+  rect(x - size, y, 2 * size + 1, 1, cream);
+  rect(x, y - size, 1, 2 * size + 1, cream);
 }
 
-function coast(t) {
-  const skyW = Math.max(width, horizon * 7);
-  sprite(art.dusk, mid, horizon / 2, skyW, horizon);
-  rect(0, horizon, width, height - horizon, ocean);
-  const flow = game.distance * 0.022 + t * 0.05;
-  for (const [i, r] of ripples.entries()) {
-    const q = (r.phase + flow) % 1;
-    const z = q * q;
-    const y = horizon + z * (height - horizon);
-    const x = mid + r.x * width * (1 + z * 0.65) + sin(i + t * 1.9) * 4;
-    const w = r.length * (0.55 + z * 2.3);
-    rect(x, y, w, 1 + z, ['#131e752e', '#c2ffe83d', '#fffecd52', '#24288338'][i % 4]);
-    if (i % 29 === 0 && sin(i * 5 + t * 4) > 0.5) glint(x, y, 2);
+function ocean(ox, oy, t) {
+  const tile = art.lagoon.width;
+  for (let x = ox % tile - tile; x < width; x += tile) {
+    for (let y = oy % tile - tile; y < height; y += tile) {
+      ctx.drawImage(art.lagoon, x, y);
+    }
   }
-  for (let i = 0; i < 72; i++) {
-    const u = (i / 72 + flow * 0.4) % 1;
-    const x = mid + (10 + 26 * u) * sin(i * 51.2 + t * 1.5);
-    const len = (1 - u) * 32 * (1 + 0.7 * sin(i * 17 + t * 4)) + 1;
-    rect(x - len / 2, horizon + u * u * (sea - horizon) * 0.9, len, 1,
-      i % 2 ? '#ffef92' : '#ffb377');
+  for (let i = 0; i < 84; i++) {
+    const x = (i * 127 + ox % 717 + 717) % 717;
+    const y = (i * 317 + oy % 563 + 563) % 563;
+    const a = sin(t * 2.5 + i * 53);
+    if (a > .84) sparkle(x, y, a > .96 ? 2 : 1);
+    else rect(x + a * 4, y, 4 + i % 9, 1, '#bcfffe60');
   }
-  const cape = Math.min(150, width * 0.34);
-  const drift = game.x * 4;
-  for (const dir of [-1, 1]) {
-    const edge = dir < 0 ? 0 : width;
-    const w = cape * (dir < 0 ? 1 : 0.91);
-    const h = w * 108 / 140;
-    sprite(dir < 0 ? art.cape0 : art.cape1, edge - dir * (w / 2 - 7) - drift, horizon - h * 0.36, w, h);
-    for (let i = 0; i < 3; i++) {
-      const x = mid + dir * (width * .18 + 14 * i + sin(t / 2 + i) * 6);
-      const y = horizon * .72 - i * 4 + 2 * sin(t + i + dir);
-      const dy = round(sin(3 * t + i + dir));
-      rect(x, y, 1, 1, navy);
-      for (const sign of [-1, 1]) {
-        rect(x + sign * 2 - 1, y - 1, 3, 1, navy);
-        rect(x + sign * 4 - 1, y - 1 - dy, 2, 1, navy);
+  // Small schools below the surface move independently of the current.
+  for (let i = 0; i < 4; i++) {
+    const x = ((ox + i * 252 + 16 * t) % 854 + 854) % 854 - 70;
+    const y = ((oy + 174 * i + t * 6) % 596 + 596) % 596 - 32;
+    for (let j = 0; j < 6; j++) {
+      const fx = x + 15 * sin(j * 2) + 3 * cos(j + t * 1.5);
+      const fy = y + j * 6 + 2 * sin(j + t * 2);
+      rect(fx, fy, 7, 2, '#073a793b');
+      rect(fx - 2, fy + sin(t * 9 + j), 2, 2, '#073a793b');
+    }
+  }
+}
+
+function drawItem(item, x, y, t) {
+  const bob = sin(t * 4 + item.x);
+  switch (item.type) {
+    case 'island':
+      sprite(art.island, x, y - 18);
+      break;
+    case 'fish':
+      rect(x - 7, y + 6, 15, 3, '#02579088');
+      sprite(art.fish, x, y - 2 + 2 * bob, .93);
+      if (bob > .42) sparkle(x + 8, y - 10, 2);
+      break;
+    case 'boost':
+      panel(x, y - 17, 38, 35, '#00899caf');
+      sprite(art.boost, x, y + 2 * sin(t * 7));
+      break;
+    default: {
+      const rock = item.type === 'rock';
+      panel(x, y + 2, rock ? 39 : 47, 11, '#18619299');
+      for (let i = 0; i < 8; i++) {
+        rect(x - 20 + i * 5 + bob, y + 11 + 2 * sin(t * 4 + i), 2 + i % 4, 1, '#befff2');
       }
+      sprite(rock ? art.reef : art[item.type], x, y + (rock ? -3 : bob), .91);
     }
   }
 }
 
-function wave(t, side) {
-  const edge = side === 1 ? width : 0;
-  const length = height - horizon;
-  for (let i = 1; i < length; i++) {
-    const f = i / length;
-    const phase = Math.sqrt(f) * 27 - t * 2.2 + side - game.distance * .15;
-    const swell = sin(phase) + .4 * sin(phase * 2.1);
-    const span = width * (.065 + .047 * swell) * Math.min(1, f * 6);
-    const lip = Math.min(span, 3 + 5 * f + 2 * sin(phase * 5));
-    const x = edge - side * span, y = horizon + i;
-    rect(edge, y, -side * span, 1, '#144bb798');
-    rect(x, y, side * lip * 2, 1, '#26cddcd0');
-    rect(x, y, side * lip, 1, '#a1ffe6');
-    rect(x, y, side * lip * .5, 1, '#faffec');
-    if (i % 4 === 0) rect(x - side * 10 * sin(phase * 3), y, 3, 1, '#ceffe7');
+function drawWake(t) {
+  for (const p of trail) {
+    const age = t - p.t;
+    const side = 7 + age * 24;
+    const x = p.x - game.x, y = p.y - game.y;
+    rect(x - side, y - 1, side * 2, 3, '#80fff22a');
+    for (const dir of [-1, 1]) {
+      const dx = x + dir * (side + 2 * sin(p.t * 49));
+      rect(dx - 2, y, 5, 2, age < .36 ? '#eaffec' : '#99fdf99a');
+      rect(dx + dir * age * 12, y + 3, 2, 2, '#afffeeaa');
+    }
   }
-}
-
-function wake(x, y, t, lean, scale) {
-  for (let i = 0; i < 90; i++) {
-    const u = (i / 90 + t * 1.45) % 1;
-    const k = i % 2 ? 1 : -1;
-    const dx = k * (6 + u * (46 + 18 * sin(i * 37))) - u * 60 * lean;
-    const dy = u * (height - y + 18) - 12 * sin(u * Math.PI);
-    rect(x + dx * scale, y + dy, 2 + 10 * u, 1 + 3 * u, i % 3 ? '#90f6e8' : '#fffde1');
-    if (u < .53) rect(x + k * (13 + u * 54) * scale, y - 32 * u * sin(i * 6.7), 2, 2, cream);
   }
-}
 
-function object(type, x, y, q, t) {
-  if (type === 'rock') {
-    sprite(art.reef, x, y - 12 * q, q * 50, q * 31);
-  } else {
-    rect(x - 5 * q, y, 10 * q, 2 * q, '#1d458ba3');
-    y -= (15 + 2 * sin(t * 5 + x)) * q;
-    sprite(art.star, x, y, 25 * q, 24 * q);
-    if (q > .5) glint(x + q * 11, y - 7 * q, round(1 + sin(t * 6) + q));
+function rider(t) {
+  const g = game, scale = .78;
+  const hover = 38 * g.air;
+  drawWake(t);
+  panel(0, -6, 20, 17, '#164e7773');
+  if (g.shield) {
+    ctx.fillStyle = '#a8fffb40';
+    ctx.strokeStyle = '#baffea';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, -10 - hover, 26 + sin(5*t), 0, PI * 2);
+    ctx.fill();
+    ctx.stroke();
   }
-}
-
-function surfer(x, t, scale) {
-  const lift = game.air * (sea - horizon) * 0.52 + (game.crashed ? 32 * scale : 0);
-  if (game.air < .15 && !game.crashed) wake(x, sea, t, game.lean, scale);
-  rect(x - 21 * scale, sea, 42 * scale, 3, '#0c417591');
   ctx.save();
-  ctx.translate(round(x), round(sea - lift + sin(t * 5) * 1.5));
+  ctx.translate(0, -hover + 1.2 * sin(t * 5));
+  if (g.invuln && !reduced.matches && !g.crashed) ctx.globalAlpha = .7 + .25 * cos(t * 15);
+  ctx.rotate(-g.lean * .71 + (g.crashed ? 1.5 : 0));
+  sprite(art.board, 0, 3, scale * 1.19);
+  ctx.rotate(g.lean * .57 + g.air * .18);
   ctx.scale(facing, 1);
-  ctx.rotate(facing * game.lean * .24 - game.air * .22 + (game.crashed ? .8 : 0));
-  sprite(art.mango, 0, -22 * scale, 62 * scale, 52 * scale);
+  sprite(art.mango, 0, -17 * scale, scale);
   ctx.restore();
+  if (g.cooldown > 0 && !g.air) {
+    rect(-10, 26, 20, 2, ink);
+    rect(-10, 26, 20 * (1 - g.cooldown / 1.6), 2, mint);
+  }
+  for (const drop of spray) {
+    const age = t - drop.t;
+    const x = drop.x - g.x + age * drop.vx;
+    const y = drop.y - g.y + age * (drop.vy + age * 210);
+    rect(x, y, 2, 2, drop.color);
+  }
+  if (noticeUntil > t && mode === 'surf') badge(notice, 0, -52 - hover - (noticeUntil - t) * 10);
 }
 
-function promptLine(str, y, scale) {
-  const w = (str.length * 6 + 19) * scale;
-  panel(mid, y + 3, w, 15 * scale, '#113470');
-  panel(mid, y, w, 15 * scale);
-  text(str, mid, y + 4 * scale, scale);
-  for (const side of [-1, 1]) {
-    for (let i = -2; i <= 2; i++) {
-      rect(mid + side * (w / 2 - (3.5 + Math.abs(i)) * scale) - scale / 2,
-        y + (7 + i) * scale, scale, scale, gold);
+function hud() {
+  const s = width < 400 ? 1 : 2;
+  panel(37, 9, 54, 24);
+  for (let i = 0; i < 2; i++) {
+    const x = 25 + 23 * i, color = i < game.hearts ? '#ff5363' : '#515176';
+    for (const dir of [-1, 1]) rect(x + dir * 4 - 3, 14, 6, 3, color);
+    for (let j = 0; j < 10; j++) {
+      const radius = Math.min(8, 10 - j);
+      rect(x - radius, 17 + j, radius * 2, 1, color);
     }
+    if (i < game.hearts) rect(x - 5, 16, 3, 2, cream);
   }
+  panel(width - 39, 9, 58, 24);
+  sprite(art.fish, width - 56, 18, .71);
+  text(String(game.fish), width - 33, 15);
+  for (let i = 0; i < 5; i++) {
+    rect(width - 62 + i * 10, 27, 8, 3, game.shield ? mint : i < game.combo % 5 ? gold : '#534d78');
+  }
+  badge(game.distance + 'M', mid, 8, s);
+  if (game.boost) rect(mid - 24, s * 14 + 10, 48 * game.boost / 1.8, 3, mint);
 }
 
 function render() {
-  const t = reduced.matches && mode !== 'surf' ? 0 : time;
-  const s = width >= 400 ? 2 : 1;
-  sea = round(height * (mode === 'ready' ? .73 : .827));
-  const x = mid + game.x * halfLane;
-  coast(t);
-  wave(t, -1);
-  wave(t, 1);
-  if (mode === 'ready') {
-    const logo = Math.min(218, width * .77);
-    const y = horizon * .316 + sin(t * 2) * 1.3;
-    sprite(art.logo, mid, y, logo, logo * art.logo.height / art.logo.width);
-    for (const i of [-1, 1]) {
-      glint(mid + i * (logo / 2 + 6), y - 8 * i, round(4 + sin(t * 4 + i)));
-      glint(mid + i * (logo / 2 + 14), y + 2 - 5 * i, 1);
+  const t = time;
+  const px = mid + round(game.lean * Math.min(32, width * .064));
+  const py = round(height * .32);
+  const ox = px - round(game.x), oy = py - round(game.y);
+  ocean(ox, oy, t);
+  for (const o of game.objects) {
+    const x = o.x + ox, y = o.y + oy;
+    if (x > -65 && x < width + 65 && y > -60 && y < height + 85) drawItem(o, x, y, t);
+  }
+  ctx.save();
+  ctx.translate(px, py);
+  rider(t);
+  ctx.restore();
+  hud();
+  if (mode === 'surf') {
+    if (game.distance < 30) {
+      const msg = touch ? 'DRAG TO STEER / TAP TO JUMP' : 'MOVE TO STEER / CLICK TO JUMP';
+      badge(msg, mid, height - 23);
     }
-    const portrait = height > width;
-    object('rock', width * .17, sea + 4, size * 1.2, t);
-    object('rock', width * .83, sea - (portrait ? 96 : 30), size * .95, t);
-    for (const i of [-1, 1]) {
-      object('star', mid + i * width * .23, sea - (portrait ? 54 : 23), size, t);
-      object('star', mid + i * width * .145, sea - (portrait ? 108 : 48), size * .72, t);
-    }
-    surfer(x, t, Math.min(1.52, width / 183));
-    promptLine(touch ? 'DRAG TO SURF' : 'MOVE TO SURF', round(height * .81), 2);
-    panel(mid, height * .946 - 3, 88, 13);
-    text(touch ? 'TAP TO JUMP' : 'CLICK TO JUMP', mid, height * .946);
     return;
   }
+  const over = mode === 'over';
+  const y = Math.min(height - 96, round(height * .61));
+  if (over && height >= 295) sprite(art.logo, mid, y - 39, .83);
+  panel(mid, y, 228, 86);
+  text(over ? 'WIPEOUT!' : 'PAUSED', mid, y + 12, 2);
+  text(over ? 'SCORE ' + game.score + '   BEST ' + best : 'COLLECT 5 FISH FOR A SHIELD', mid, y + 37);
+  badge((touch ? 'TAP' : 'CLICK') + (over ? ' TO RETRY' : ' TO RESUME'), mid, y + 57, 1, '#b23f55');
+}
 
-  let hazard = false;
-  for (let i = game.objects.length - 1; i >= 0; i--) {
-    const o = game.objects[i];
-    if (o.d > 60) continue;
-    const q = 14 / (14 + o.d);
-    object(o.type, mid + o.x * halfLane * (.65 + .35 * q), horizon + (sea - horizon) * q, size * q, t);
-    if (game.danger(o)) hazard = true;
+function splash(n, color) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * PI * 2;
+    spray.push({x:game.x, y:game.y, t:time, vx:sin(a)*86, vy:cos(a)*65-44, color});
   }
-  surfer(x, t, size);
-  if (hazard && mode === 'surf') {
-    panel(x, sea - 48 * size - 30, 39, 15, '#b71942');
-    text('JUMP!', x, sea - 48 * size - 26);
-  } else if (time - pickup < .54 && mode === 'surf') {
-    const top = sea - 55 * size - (time - pickup) * 26 - game.air * (sea - horizon) * .52;
-    panel(x, top, 23, 11);
-    text('+25', x, top + 2);
-  }
-  const score = String(game.score).padStart(5, '0');
-  const meter = Math.floor(game.distance) + 'M';
-  panel(32 * s, 6, 55 * s, 13 * s);
-  sprite(art.star, 12 * s, 6 + 6 * s, 11 * s, 11 * s);
-  text(score, 37 * s, 6 + 3 * s, s);
-  const end = width - (meter.length * 3 + 9) * s;
-  panel(end, 6, (meter.length * 6 + 9) * s, 13 * s);
-  text(meter, end, 6 + 3 * s, s);
-  if (mode === 'surf') return;
+}
 
-  const paused = mode === 'paused';
-  const top = round(height * .205);
-  panel(mid, top, 201, 64);
-  text(paused ? 'PAUSED' : 'WIPEOUT!', mid, top + 10, 2);
-  text(paused ? 'CATCH STARS  /  DODGE REEFS' : 'SCORE ' + game.score + '  /  BEST ' + best, mid, top + 32);
-  text(paused ? (touch ? 'TAP TO RESUME' : 'MOVE TO RESUME') : touch ? 'TAP TO RETRY' : 'CLICK TO RETRY', mid, top + 48);
+function signal(message, color, pitch) {
+  notice = message;
+  noticeUntil = time + .6;
+  splash(18, color);
+  if (audio?.state !== 'running') return;
+  const note = audio.createOscillator(), volume = audio.createGain(), now = audio.currentTime;
+  note.type = 'triangle';
+  note.frequency.setValueAtTime(pitch, now);
+  note.frequency.exponentialRampToValueAtTime(pitch > 300 ? pitch * 1.55 : 60, now + .1);
+  volume.gain.setValueAtTime(.08, now);
+  volume.gain.exponentialRampToValueAtTime(.001, now + .14);
+  note.connect(volume).connect(audio.destination);
+  note.start();
+  note.stop(now + .15);
+}
+
+function advance(dt) {
+  const {hearts, fish, shield, boost, flight} = game;
+  game.step(dt, steer);
+  if (abs(game.lean) > .14) facing = Math.sign(game.lean);
+  if (hearts > game.hearts) signal('-1', '#ff6164', 161);
+  else if (game.shield !== shield) signal(shield ? 'SAVED!' : 'SHIELD!', mint, 775);
+  else if (game.fish > fish) signal('+25', gold, 480 + game.combo % 5 * 65);
+  else if (game.boost > boost) signal('TURBO!', mint, 570);
+  else if (game.flight > flight) signal('AIR!', cream, 515);
+  else if (flight && !game.flight) splash(12, cream);
+
+  if (!game.flight && (!trail.length || time - trail.at(-1).t >= .012)) {
+    trail.push({x:game.x, y:game.y, t:time});
+    if (game.boost > 0) splash(1, mint);
+  }
+  while (trail.length && time - trail[0].t > .75) trail.shift();
+  while (spray.length && time - spray[0].t > .42) spray.shift();
+  if (game.crashed) {
+    mode = 'over';
+    held.clear();
+    best = Math.max(best, game.score);
+    try { localStorage.setItem('mango-lagoon-best', best); } catch {}
+  }
 }
 
 function pause() {
   held.clear();
-  drag = lastX = undefined;
+  drag = undefined;
+  steer = 0;
   if (mode === 'surf') mode = 'paused';
 }
 
-function steer(clientX) {
-  if (mode === 'over') return;
-  const x = clientX * width / canvas.clientWidth;
-  target = Math.max(-1, Math.min(1, (x - mid) / halfLane));
-  mode = 'surf';
-}
-
 function press() {
+  if (window.AudioContext) {
+    audio ??= new AudioContext();
+    if (audio.state === 'suspended') audio.resume();
+  }
   if (mode === 'over') {
     game = new Surf();
+    steer = noticeUntil = 0;
+    trail.length = spray.length = 0;
     facing = 1;
-    target = 0;
-    pickup = -1;
   } else if (mode === 'surf') {
     game.jump();
   }
   mode = 'surf';
 }
 
+function point(x) {
+  const offset = (x - canvas.getBoundingClientRect().left) / canvas.clientWidth - .5;
+  steer = Math.sign(offset) * Math.min(1, Math.max(0, abs(offset) - .038) * 3.4);
+}
+
 canvas.onpointerdown = e => {
   if (!width || e.button !== 0) return;
   if (!e.isPrimary) {
     if (drag && mode === 'surf') {
-      game.jump();
+      press();
       drag.tap = false;
     }
     return;
@@ -273,31 +301,26 @@ canvas.onpointerdown = e => {
   touch = e.pointerType !== 'mouse';
   if (touch) {
     canvas.setPointerCapture(e.pointerId);
-    drag = { x: e.clientX, tap: mode === 'surf' };
+    drag = {x:e.clientX, tap:mode === 'surf'};
     if (drag.tap) return;
   }
   press();
-  steer(e.clientX);
+  point(e.clientX);
 };
 canvas.onpointermove = e => {
-  if (!width || !e.isPrimary || mode === 'over') return;
-  if (e.pointerType === 'mouse') {
-    if (e.clientX === lastX || (!e.movementX && lastX === undefined && mode === 'ready')) {
-      lastX = e.clientX;
-      return;
-    }
-    lastX = e.clientX;
-  } else {
+  if (!width || !e.isPrimary || mode === 'over' || mode === 'paused') return;
+  if (e.pointerType !== 'mouse') {
     if (!drag) return;
-    if (Math.abs(e.clientX - drag.x) > 7) drag.tap = false;
+    if (abs(e.clientX - drag.x) > 5) drag.tap = false;
     if (drag.tap) return;
   }
-  steer(e.clientX);
+  point(e.clientX);
 };
 canvas.onpointerup = e => {
   if (!e.isPrimary || !drag) return;
-  if (drag.tap && mode === 'surf') game.jump();
+  if (drag.tap && mode === 'surf') press();
   drag = undefined;
+  steer = 0;
 };
 canvas.onpointerleave = e => { if (e.pointerType === 'mouse') pause(); };
 canvas.onpointercancel = pause;
@@ -305,42 +328,37 @@ window.onblur = pause;
 document.onvisibilitychange = () => { if (document.hidden) pause(); };
 
 window.onkeydown = e => {
-  if (!['ArrowLeft', 'ArrowRight', 'Space', 'Enter'].includes(e.code)) return;
+  if (!width || !['ArrowLeft', 'ArrowRight', 'Space', 'Enter', 'Escape'].includes(e.code)) return;
   e.preventDefault();
   if (e.repeat) return;
-  if (e.code === 'Space' || e.code === 'Enter') press();
+  if (e.code === 'Escape') {
+    if (mode === 'paused') mode = 'surf';
+    else pause();
+  } else if (e.code === 'Space' || e.code === 'Enter') press();
   else if (mode !== 'over') {
     held.add(e.code);
+    steer = Number(held.has('ArrowRight')) - Number(held.has('ArrowLeft'));
     mode = 'surf';
   }
 };
-window.onkeyup = e => held.delete(e.code);
+window.onkeyup = e => {
+  if (held.delete(e.code)) steer = Number(held.has('ArrowRight')) - Number(held.has('ArrowLeft'));
+};
 
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000);
   last = now;
-  if (mode === 'surf' || mode === 'ready') time += dt;
   if (mode === 'surf') {
-    const stars = game.stars;
-    const dir = Number(held.has('ArrowRight')) - Number(held.has('ArrowLeft'));
-    target = Math.max(-1, Math.min(1, target + dir * dt * 2.3));
-    game.step(dt, target);
-    if (Math.abs(game.lean) > .12) facing = Math.sign(game.lean);
-    if (game.stars !== stars) pickup = time;
-    if (game.crashed) {
-      mode = 'over';
-      held.clear();
-      best = Math.max(best, game.score);
-      try { localStorage.setItem('surf-cat-best', best); } catch {}
-    }
+    time += dt;
+    advance(dt);
   }
   const changed = mode !== canvas.dataset.mode;
   if (changed) canvas.dataset.mode = mode;
-  if (changed || mode === 'surf' || (mode === 'ready' && !reduced.matches)) render();
+  if (changed || mode === 'surf') render();
   requestAnimationFrame(frame);
 }
 
-Promise.all(['dusk', 'cape0', 'cape1', 'logo', 'mango', 'reef', 'star', 'type'].map(name => {
+Promise.all(['mango','board','boost','ramp','log','reef','fish','island','lagoon','logo','type'].map(name => {
   const image = art[name] = new Image();
   image.src = name + '.png';
   return image.decode();
