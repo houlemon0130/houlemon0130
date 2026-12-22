@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="226" viewBox="0 0 900 226" role="img" aria-label="Agent Systems PCB Bus Architecture">
+  <defs>
+    <pattern id="scan-dark" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.06"/>
+    </pattern></defs>
+  <rect x="0.5" y="0.5" width="899" height="225" fill="#0C1117" stroke="#2E4052" stroke-width="1"/>
+
+  <!-- Top title strip -->
+  <rect x="1" y="1" width="898" height="28" fill="#11171F"/>
+  <line x1="1" y1="29" x2="899" y2="29" stroke="#1F2A36" stroke-width="1"/>
+  <text x="14" y="19" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#D8E1EA">SCHEMATIC // AGENT-RUNTIME-BUS.v1</text>
+  <text x="886" y="19" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#485666" text-anchor="end">REV 2026.12 · ZERO-MAGIC</text>
+
+  <!-- Input stub -->
+  <line x1="12" y1="101" x2="36" y2="101" stroke="#485666" stroke-width="1.5"/>
+  <circle cx="12" cy="101" r="3" fill="#0C1117" stroke="#39BAE6" stroke-width="1.5"/>
+  <text x="14" y="90" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#485666">IN</text>
+
+  <!-- Arrows between nodes -->
+  <line x1="268" y1="101" x2="314" y2="101" stroke="#39BAE6" stroke-width="1.5"/>
+  <polygon points="318,101 310,96.5 310,105.5" fill="#39BAE6"/>
+  <text x="293" y="92" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#485666" text-anchor="middle">diff</text>
+
+  <line x1="550" y1="101" x2="596" y2="101" stroke="#00E58F" stroke-width="1.5"/>
+  <polygon points="600,101 592,96.5 592,105.5" fill="#00E58F"/>
+  <text x="575" y="92" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#485666" text-anchor="middle">proof</text>
+
+  <!-- Output stub -->
+  <line x1="832" y1="101" x2="878" y2="101" stroke="#00E58F" stroke-width="1.5"/>
+  <circle cx="882" cy="101" r="4" fill="#00E58F"/>
+  <text x="862" y="90" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="700" fill="#00E58F" text-anchor="middle">EXIT 0</text>
+
+  
+  <g transform="translate(36, 44)">
+    <rect x="0" y="0" width="232" height="114" fill="#111820" stroke="#39BAE6" stroke-opacity="0.7" stroke-width="1"/>
+    <rect x="0" y="0" width="232" height="24" fill="#0D2430"/>
+    <line x1="0" y1="24" x2="232" y2="24" stroke="#39BAE6" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="10" y="16" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#39BAE6">0x01  HARNESS</text>
+    <text x="222" y="16" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#485666" text-anchor="end">●</text>
+
+    <text x="12" y="45" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#D8E1EA">├─ plugin seams</text>
+    <text x="12" y="64" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#D8E1EA">├─ tool isolation</text>
+    <text x="12" y="83" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#D8E1EA">└─ atomic rollback</text>
+
+    <line x1="0" y1="92" x2="232" y2="92" stroke="#1F2A36" stroke-width="1"/>
+    <text x="12" y="106" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#39BAE6">src: dsh-fleet-doctor</text>
+  </g>
+  <g transform="translate(318, 44)">
+    <rect x="0" y="0" width="232" height="114" fill="#111820" stroke="#00E58F" stroke-opacity="0.7" stroke-width="1"/>
+    <rect x="0" y="0" width="232" height="24" fill="#0C2B20"/>
+    <line x1="0" y1="24" x2="232" y2="24" stroke="#00E58F" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="10" y="16" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#00E58F">0x02  GUARDRAILS</text>
+    <text x="222" y="16" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#485666" text-anchor="end">●</text>
+
+    <text x="12" y="45" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#D8E1EA">├─ tamper diff</text>
+    <text x="12" y="64" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#D8E1EA">├─ capability cap</text>
+    <text x="12" y="83" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#D8E1EA">└─ auto-verify</text>
+
+    <line x1="0" y1="92" x2="232" y2="92" stroke="#1F2A36" stroke-width="1"/>
+    <text x="12" y="106" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#00E58F">src: dsh-proof-gate</text>
+  </g>
+  <g transform="translate(600, 44)">
+    <rect x="0" y="0" width="232" height="114" fill="#111820" stroke="#FFB454" stroke-opacity="0.7" stroke-width="1"/>
+    <rect x="0" y="0" width="232" height="24" fill="#2B2010"/>
+    <line x1="0" y1="24" x2="232" y2="24" stroke="#FFB454" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="10" y="16" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" fill="#FFB454">0x03  EVAL / SWARM</text>
+    <text x="222" y="16" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#485666" text-anchor="end">●</text>
+
+    <text x="12" y="45" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#D8E1EA">├─ 3-lens review</text>
+    <text x="12" y="64" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#D8E1EA">├─ regression gate</text>
+    <text x="12" y="83" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#D8E1EA">└─ leader/workers</text>
+
+    <line x1="0" y1="92" x2="232" y2="92" stroke="#1F2A36" stroke-width="1"/>
+    <text x="12" y="106" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#FFB454">src: pokemon-arena</text>
+  </g>
+
+  <!-- Orthogonal feedback bus underneath -->
+  <path d="M716 158 V182 H434 V162" fill="none" stroke="#FFB454" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <polygon points="434,158 430,165 438,165" fill="#FFB454"/>
+  <rect x="492" y="173" width="168" height="17" fill="#0C1117"/>
+  <text x="576" y="185" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#FFB454" text-anchor="middle">P0/P1 → STEER (max=2)</text>
+
+  <!-- Bottom note strip -->
+  <line x1="1" y1="199" x2="899" y2="199" stroke="#1F2A36" stroke-width="1"/>
+  <rect x="1" y="200" width="898" height="25" fill="#11171F"/>
+  <text x="14" y="216" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#485666">FAIL_OPEN: timeout / no-llm → pass</text>
+  <text x="886" y="216" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#485666" text-anchor="end">SNAPSHOT: sha256 atomic  │  BUDGET: max 2 steers/turn</text>
+
+  <rect x="1" y="1" width="898" height="224" fill="url(#scan-dark)" pointer-events="none"/>
+</svg>
