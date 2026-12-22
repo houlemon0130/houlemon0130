@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="62" viewBox="0 0 900 62" role="img" aria-label="pokemon-arena">
+  <rect x="0.5" y="0.5" width="899" height="61" fill="#FAF9F5" stroke="#B8B5A8" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="4" height="61" fill="#A15A00"/>
+  <text x="16" y="25" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#727D78">0x03</text>
+  <text x="64" y="25" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#727D78">rwxr-xr-x</text>
+  <text x="148" y="25" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" fill="#A15A00">pokemon-arena</text>
+  <text x="16" y="46" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#43504B">1 trainer leader + 3 workers · live websocket thought trace</text>
+
+  <rect x="770" y="11" width="114" height="19" fill="#F7EBD5" stroke="#A15A00" stroke-opacity="0.65" stroke-width="1"/>
+  <text x="827.0" y="24" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="700" fill="#A15A00" text-anchor="middle">LEADER / WORKER</text>
+  <text x="884" y="46" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#727D78" text-anchor="end">py · ts · crewai · phaser3  -&gt;</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="62" viewBox="0 0 900 62" role="img" aria-label="dsh-fleet-doctor">
+  <rect x="0.5" y="0.5" width="899" height="61" fill="#070B09" stroke="#173324" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="4" height="61" fill="#00D8FF"/>
+  <text x="16" y="25" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" fill="#3A634C">0x02</text>
+  <text x="64" y="25" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#3A634C">rwxr-xr-x</text>
+  <text x="148" y="25" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" fill="#00D8FF">dsh-fleet-doctor</text>
+  <text x="16" y="46" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#6CA182">audit skills/plugins/rules against session logs · sha256 rollback</text>
+
+  <rect x="772" y="11" width="112" height="19" fill="#072530" stroke="#00D8FF" stroke-opacity="0.65" stroke-width="1"/>
+  <text x="828.0" y="24" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="700" fill="#00D8FF" text-anchor="middle">1–3ms SCAN</text>
+  <text x="884" y="46" font-family="'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#3A634C" text-anchor="end">73.6KB · 10 mods · 0 deps  -&gt;</text>
+</svg>
