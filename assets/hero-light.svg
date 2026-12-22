@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290" role="img" aria-label="Jay - AI Agent Systems Engineer">
+  <defs>
+    <clipPath id="hc-light"><rect x="0.5" y="0.5" width="899" height="289" rx="18"/></clipPath>
+    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <radialGradient id="au1-light" cx="78%" cy="42%" r="44%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#0284C7" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="au2-light" cx="14%" cy="22%" r="42%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="au3-light" cx="48%" cy="98%" r="46%">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="top-beam-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#0284C7"/>
+      <stop offset="58%" stop-color="#7C3AED"/>
+      <stop offset="84%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="core-g-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="50%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="horizon-fade-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes spin-rev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes pulse-soft { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.55; } }
+      .orb1 { transform-origin: 718px 142px; animation: spin-slow 24s linear infinite; }
+      .orb2 { transform-origin: 718px 142px; animation: spin-rev 18s linear infinite; }
+      .pulse { animation: pulse-soft 2.6s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#hc-light)">
+    <rect width="900" height="290" fill="url(#bg-light)"/>
+    <rect width="900" height="290" fill="url(#au1-light)"/>
+    <rect width="900" height="290" fill="url(#au2-light)"/>
+    <rect width="900" height="290" fill="url(#au3-light)"/>
+    <circle cx="68" cy="42" r="1.4" fill="#0284C7" fill-opacity="0.18"/><circle cx="142" cy="74" r="1.0" fill="#7C3AED" fill-opacity="0.18"/><circle cx="235" cy="36" r="1.2" fill="#0284C7" fill-opacity="0.18"/><circle cx="318" cy="62" r="0.9" fill="#7C3AED" fill-opacity="0.18"/><circle cx="412" cy="28" r="1.5" fill="#0284C7" fill-opacity="0.18"/><circle cx="495" cy="58" r="1.1" fill="#7C3AED" fill-opacity="0.18"/><circle cx="562" cy="34" r="1.3" fill="#0284C7" fill-opacity="0.18"/><circle cx="840" cy="48" r="1.4" fill="#7C3AED" fill-opacity="0.18"/><circle cx="868" cy="128" r="1.0" fill="#0284C7" fill-opacity="0.18"/><circle cx="54" cy="168" r="1.1" fill="#7C3AED" fill-opacity="0.18"/><circle cx="380" cy="146" r="0.9" fill="#0284C7" fill-opacity="0.18"/><circle cx="534" cy="180" r="1.2" fill="#7C3AED" fill-opacity="0.18"/><circle cx="812" cy="196" r="1.0" fill="#0284C7" fill-opacity="0.18"/><circle cx="190" cy="192" r="0.9" fill="#7C3AED" fill-opacity="0.18"/>
+
+    <!-- Perspective glowing floor grid -->
+    <line x1="290" y1="205" x2="-500" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="306" y1="205" x2="-405" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="322" y1="205" x2="-310" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="338" y1="205" x2="-215" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="354" y1="205" x2="-120" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="370" y1="205" x2="-25" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="386" y1="205" x2="70" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="402" y1="205" x2="165" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="418" y1="205" x2="260" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="434" y1="205" x2="355" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="450" y1="205" x2="450" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="466" y1="205" x2="545" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="482" y1="205" x2="640" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="498" y1="205" x2="735" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="514" y1="205" x2="830" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="530" y1="205" x2="925" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="546" y1="205" x2="1020" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="562" y1="205" x2="1115" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="578" y1="205" x2="1210" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="594" y1="205" x2="1305" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="610" y1="205" x2="1400" y2="300" stroke="#0284C7" stroke-opacity="0.10" stroke-width="1"/><line x1="0" y1="211.8" x2="900" y2="211.8" stroke="#7C3AED" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="226.3" x2="900" y2="226.3" stroke="#7C3AED" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="246.7" x2="900" y2="246.7" stroke="#7C3AED" stroke-opacity="0.09" stroke-width="1"/><line x1="0" y1="272.0" x2="900" y2="272.0" stroke="#7C3AED" stroke-opacity="0.09" stroke-width="1"/>
+    <rect x="0" y="197" width="900" height="28" fill="url(#horizon-fade-light)"/>
+    <line x1="0" y1="205" x2="900" y2="205" stroke="#0284C7" stroke-opacity="0.18" stroke-width="1"/>
+
+    <!-- Top glowing beam -->
+    <rect x="0" y="0" width="900" height="2.5" fill="url(#top-beam-light)"/>
+
+    <!-- Floating orbital AI reactor core -->
+    <circle cx="718" cy="142" r="106" fill="none" stroke="#7C3AED" stroke-opacity="0.16" stroke-width="1"/>
+    <g class="orb1">
+      <circle cx="718" cy="142" r="86" fill="none" stroke="url(#core-g-light)" stroke-width="1.6" stroke-dasharray="90 36 42 36"/>
+      <circle cx="804" cy="142" r="3.5" fill="#0284C7"/>
+    </g>
+    <g class="orb2">
+      <circle cx="718" cy="142" r="62" fill="none" stroke="#0284C7" stroke-opacity="0.7" stroke-width="1.3" stroke-dasharray="48 22 18 22"/>
+      <ellipse cx="718" cy="142" rx="74" ry="26" transform="rotate(-24 718 142)" fill="none" stroke="#7C3AED" stroke-opacity="0.5" stroke-width="1.1"/>
+      <ellipse cx="718" cy="142" rx="74" ry="26" transform="rotate(34 718 142)" fill="none" stroke="#059669" stroke-opacity="0.45" stroke-width="1.1"/>
+    </g>
+    <circle cx="774.2" cy="168.2" r="8" fill="#0284C7" fill-opacity="0.18"/><circle cx="774.2" cy="168.2" r="3.5" fill="#0284C7"/><circle cx="667.2" cy="177.6" r="8" fill="#7C3AED" fill-opacity="0.18"/><circle cx="667.2" cy="177.6" r="3.5" fill="#7C3AED"/><circle cx="712.6" cy="80.2" r="8" fill="#059669" fill-opacity="0.18"/><circle cx="712.6" cy="80.2" r="3.5" fill="#059669"/><circle cx="754.3" cy="219.9" r="8" fill="#DB2777" fill-opacity="0.18"/><circle cx="754.3" cy="219.9" r="3.5" fill="#DB2777"/><circle cx="643.5" cy="99.0" r="8" fill="#0284C7" fill-opacity="0.18"/><circle cx="643.5" cy="99.0" r="3.5" fill="#0284C7"/>
+    <!-- Glowing center hexagon -->
+    <polygon points="718,112 744,127 744,157 718,172 692,157 692,127"
+             fill="#FFFFFF" fill-opacity="0.92" stroke="url(#core-g-light)" stroke-width="2.2"/>
+    <polygon points="718,126 732,134 732,150 718,158 704,150 704,134"
+             fill="url(#core-g-light)" fill-opacity="0.24" stroke="#0284C7" stroke-width="1.2"/>
+    <circle class="pulse" cx="718" cy="142" r="5" fill="#059669"/>
+    <text x="718" y="266" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748B" text-anchor="middle" letter-spacing="0.14em">AGENT · SYSTEMS</text>
+
+    <!-- Left crisp hero typography -->
+    <!-- Status glass pill -->
+    <rect x="46" y="42" width="292" height="26" rx="13" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1"/>
+    <circle class="pulse" cx="62" cy="55" r="4" fill="#059669"/>
+    <text x="74" y="59" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#047857">dsh-proof-gate · PR #24193 Merged</text>
+
+    <!-- Giant gradient display name -->
+    <text x="44" y="132" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="60" font-weight="800" fill="url(#title-light)" letter-spacing="-0.04em">Jay</text>
+    <text x="158" y="128" font-family="'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#64748B">@houlemon0130</text>
+
+    <!-- Clear role & one-liner -->
+    <text x="46" y="166" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#334155">AI Agent Systems Engineer</text>
+    <text x="46" y="191" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#64748B">Building reliable agent runtimes, guardrails &amp; multi-agent worlds.</text>
+
+    <!-- Clean bottom focus pills -->
+    <g transform="translate(0, 218)">
+      <rect x="46" y="0" width="138" height="28" rx="14" fill="#F1F5F9" fill-opacity="0.9" stroke="#0284C7" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="115" y="18" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0284C7" text-anchor="middle">DeepSeek Harness</text>
+
+      <rect x="194" y="0" width="122" height="28" rx="14" fill="#F1F5F9" fill-opacity="0.9" stroke="#7C3AED" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="255" y="18" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#7C3AED" text-anchor="middle">Multi-Agent AI</text>
+
+      <rect x="326" y="0" width="126" height="28" rx="14" fill="#F1F5F9" fill-opacity="0.9" stroke="#059669" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="389" y="18" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#059669" text-anchor="middle">Zero-Dep Craft</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="899" height="289" rx="18" fill="none" stroke="#BAC7D8" stroke-width="1"/>
+</svg>
