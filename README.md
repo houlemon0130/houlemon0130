@@ -1,33 +1,53 @@
+<h2 align="center">🕹️ SOKOBAN // PUSH THE CRATES (RIGHT HERE)</h2>
+
 <p align="center">
-  <a href="https://houlemon0130.github.io/houlemon0130/">
-    <img alt="CONTRA — Stage 1: Proof Gate (Click to Play)" src="./assets/contra-banner.svg" width="100%" />
-  </a>
+  <img alt="Live Sokoban Board" src="./assets/sokoban.svg" width="840" />
 </p>
 
-<h2 align="center">
-  <a href="https://houlemon0130.github.io/houlemon0130/">▶ PLAY NOW IN BROWSER</a>
-</h2>
+<p align="center">
+  <!-- SOKOBAN:STATUS -->
+  <code>LEVEL 1/6</code> · <code>MOVES 0</code> · <code>CRATES 0/2</code> · <code>SOLVED 0/6</code> · <code>LAST @houlemon0130</code>
+  <!-- /SOKOBAN:STATUS -->
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center"></td>
+    <td align="center"><a href="https://github.com/houlemon0130/houlemon0130/issues/new?title=sokoban%7Cup&body=Click+Create+to+move+UP.+Return+to+https%3A%2F%2Fgithub.com%2Fhoulemon0130+in+%7E15s."><b>&nbsp;▲ UP&nbsp;</b></a></td>
+    <td align="center"></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/houlemon0130/houlemon0130/issues/new?title=sokoban%7Cleft&body=Click+Create+to+move+LEFT.+Return+to+https%3A%2F%2Fgithub.com%2Fhoulemon0130+in+%7E15s."><b>◀ LEFT</b></a></td>
+    <td align="center"><a href="https://github.com/houlemon0130/houlemon0130/issues/new?title=sokoban%7Cdown&body=Click+Create+to+move+DOWN.+Return+to+https%3A%2F%2Fgithub.com%2Fhoulemon0130+in+%7E15s."><b>▼ DOWN</b></a></td>
+    <td align="center"><a href="https://github.com/houlemon0130/houlemon0130/issues/new?title=sokoban%7Cright&body=Click+Create+to+move+RIGHT.+Return+to+https%3A%2F%2Fgithub.com%2Fhoulemon0130+in+%7E15s."><b>RIGHT ▶</b></a></td>
+  </tr>
+</table>
 
 <p align="center">
-  <sub>GitHub READMEs block JavaScript, so the full playable 8-bit game runs live on GitHub Pages — click the banner above!</sub>
+  <a href="https://github.com/houlemon0130/houlemon0130/issues/new?title=sokoban%7Cundo&body=Click+Create+to+undo+last+move."><code>↩ UNDO</code></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/houlemon0130/houlemon0130/issues/new?title=sokoban%7Creset&body=Click+Create+to+reset+this+level."><code>↻ RESET</code></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/houlemon0130/houlemon0130/issues/new?title=sokoban%7Cprev&body=Click+Create+to+go+to+previous+level."><code>◀ PREV</code></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/houlemon0130/houlemon0130/issues/new?title=sokoban%7Cnext&body=Click+Create+to+go+to+next+level."><code>NEXT ▶</code></a>
+</p>
+
+<p align="center">
+  <sub>Shared community board powered by GitHub Actions — click a direction, hit <b>Create</b> on the pre-filled Issue, and refresh in ~15s. (Because GitHub strips JS from READMEs!)</sub>
 </p>
 
 ---
 
-### Controls
+### Want real-time 60fps?
 
-| Action | Key |
-| :--- | :--- |
-| Move & 8-Way Aim | `WASD` / `↑ ↓ ← →` |
-| Shoot (hold for auto-fire) | `J` / `Z` |
-| Jump (somersault) | `K` / `X` / `Space` |
-| Drop down platform | `↓` + `Jump` |
-| Sound / Pause | `M` / `P` |
-| Secret 30 Lives | `↑ ↑ ↓ ↓ ← → ← → B A` |
+<p align="center">
+  <a href="https://houlemon0130.github.io/houlemon0130/">
+    <img alt="CONTRA — Stage 1: Proof Gate (Play Live)" src="./assets/contra-banner.svg" width="840" />
+  </a>
+</p>
 
-*Mobile touch controls (D-pad + JUMP + FIRE) appear automatically on narrow/touch screens.*
-
-### Stages & Open Source
+### Open Source
 
 | Stage | Project | Notes |
 | :---: | :--- | :--- |

@@ -1,0 +1,17 @@
+{
+  "level": 1,
+  "player": 40,
+  "crates": [
+    29,
+    33
+  ],
+  "facing": "down",
+  "moves": 0,
+  "pushes": 0,
+  "history": [],
+  "solvedLevels": [],
+  "totalMoves": 0,
+  "lastPlayer": "houlemon0130",
+  "lastAction": "init",
+  "statusText": "Ready!"
+}
